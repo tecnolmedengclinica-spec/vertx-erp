@@ -6,7 +6,7 @@ from django.urls import reverse
 
 def manifest(request):
     # Keep the installed application's identity; the server selects the role.
-    return JsonResponse({'id': '/tecnico/', 'name': 'VERTYX Assistência', 'short_name': 'VERTYX', 'lang': 'pt-BR', 'start_url': reverse('platform_core:home'), 'scope': '/', 'display': 'standalone', 'background_color': '#f4f7fa', 'theme_color': '#006f74', 'icons': [{'src': '/static/pwa/icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/static/pwa/icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any maskable'}]}, content_type='application/manifest+json')
+    return JsonResponse({'id': '/vertyx/', 'name': 'VERTYX', 'short_name': 'VERTYX', 'lang': 'pt-BR', 'start_url': reverse('platform_core:home'), 'scope': '/', 'display': 'standalone', 'background_color': '#f4f7fa', 'theme_color': '#006f74', 'icons': [{'src': '/static/pwa/icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/static/pwa/icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any maskable'}]}, content_type='application/manifest+json')
 
 
 def pdv_manifest(request):

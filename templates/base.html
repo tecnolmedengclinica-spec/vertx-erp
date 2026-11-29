@@ -20,6 +20,7 @@
 {% if user.is_authenticated %}
 <nav class="navbar navbar-expand-xl navbar-dark bg-dark vx-nav" aria-label="Navegação principal">
   <div class="container-fluid">
+    {% if user.is_authenticated and not pdv_experience and not seller_experience and not technician_experience %}<button type="button" class="btn btn-outline-light btn-sm me-2" data-install hidden>Instalar VERTYX</button>{% endif %}
     <a class="navbar-brand" href="{% if pdv_experience %}{% url 'operacao:pdv_home' %}{% elif seller_experience %}{% url 'operacao:seller_home' %}{% elif request.membership.role == 'TECNICO' %}{% url 'operacao:tecnico' %}{% else %}{% url 'platform_core:home' %}{% endif %}">VERTYX</a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir ou recolher menu principal">
       <span class="navbar-toggler-icon"></span>

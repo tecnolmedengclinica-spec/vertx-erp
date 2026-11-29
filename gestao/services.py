@@ -253,6 +253,17 @@ def salvar_contrato(user, form):
 
 
 @transaction.atomic
+def remover_equipamentos_contrato(user, pk):
+    require(user, 'contratos')
+    contract = m.Contrato.objects.select_for_update().get(pk=pk)
+    links = m.ContratoEquipamento.objects.filter(contrato=contract)
+    total = links.count()
+    links.delete()
+    audit(user, 'EQUIPAMENTOS_CONTRATO_REMOVIDOS', contract, {'quantidade': total})
+    return total
+
+
+@transaction.atomic
 def gerar_planejamento(user, pk):
     require(user, 'contratos')
     contract = m.Contrato.objects.select_for_update().get(pk=pk)

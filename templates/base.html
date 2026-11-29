@@ -116,5 +116,21 @@ document.addEventListener('DOMContentLoaded', function () {
   cliente.addEventListener('change', function () { equipamento.innerHTML = '<option value="">---------</option>'; });
 });
 </script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const match = window.location.pathname.match(/^\/contratos\/(\d+)\/$/);
+  if (!match || !document.querySelector('h1')) return;
+  const equipmentText = Array.from(document.querySelectorAll('p')).find(function (el) { return el.textContent.trim().startsWith('Equipamentos:'); });
+  if (!equipmentText || !equipmentText.textContent.trim().replace('Equipamentos:', '').trim() || equipmentText.textContent.includes('Nenhum selecionado')) return;
+  const csrf = (document.cookie.match(/(?:^|; )csrftoken=([^;]+)/) || [])[1];
+  if (!csrf) return;
+  const form = document.createElement('form');
+  form.method = 'post';
+  form.action = '/contratos/' + match[1] + '/remover-equipamentos/';
+  form.className = 'mb-3';
+  form.innerHTML = '<input type="hidden" name="csrfmiddlewaretoken" value="' + decodeURIComponent(csrf) + '"><label class="d-block mb-2"><input type="checkbox" name="confirmar" value="sim" required> Confirmo remover todos os equipamentos deste contrato.</label><button class="btn btn-outline-danger" data-confirm="Remover todos os equipamentos deste contrato? Os cadastros gerais e as OS serão preservados.">Remover todos os equipamentos do contrato</button>';
+  equipmentText.insertAdjacentElement('afterend', form);
+});
+</script>
 </body>
 </html>

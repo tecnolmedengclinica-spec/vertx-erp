@@ -314,6 +314,18 @@ def contrato_gerar(request, pk, action):
     return redirect('gestao:contrato_detalhe', pk=pk)
 
 
+@login_required
+@require_POST
+def contrato_remover_equipamentos(request, pk):
+    require(request.user, 'contratos')
+    if request.POST.get('confirmar') != 'sim':
+        messages.error(request, 'Confirme a remoção dos equipamentos do contrato.')
+        return redirect('gestao:contrato_detalhe', pk=pk)
+    total = services.remover_equipamentos_contrato(request.user, pk)
+    messages.success(request, f'{total} equipamento(s) removido(s) do contrato. Os cadastros gerais e as OS foram preservados.')
+    return redirect('gestao:contrato_detalhe', pk=pk)
+
+
 @perfis_requeridos(*ROLES['planejamento'])
 def planejamento(request):
     if request.membership.role == 'TECNICO':

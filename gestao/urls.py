@@ -13,6 +13,7 @@ urlpatterns = [
     path('orcamentos/<int:pk>/converter/', views.converter, name='converter'),
     path('orcamentos/<int:pk>/pdf/', views.orcamento_pdf, name='orcamento_pdf'),
     path('contratos/<int:pk>/gerar/<str:action>/', views.contrato_gerar, name='contrato_gerar'),
+    path('contratos/<int:pk>/remover-equipamentos/', views.contrato_remover_equipamentos, name='contrato_remover_equipamentos'),
     path('contratos/planejamento/', views.planejamento, name='planejamento'),
     path('contratos/planejamento/<int:pk>/gerar-os/', views.agenda_os, name='agenda_os'),
     path('financeiro/', views.financeiro, name='financeiro'),

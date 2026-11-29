@@ -50,6 +50,7 @@ class EquipamentoForm(TenantModelForm):
             self.fields["unidade"].queryset = Unidade.objects.filter(cliente_id=cliente_id)
         else:
             self.fields["unidade"].queryset = Unidade.objects.none()
+        self.fields["unidade"].required = True
 
 
 class CategoriaForm(TenantModelForm):

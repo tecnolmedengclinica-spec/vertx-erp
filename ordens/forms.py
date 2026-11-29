@@ -6,6 +6,7 @@ from decimal import Decimal, InvalidOperation
 from PIL import Image, ImageOps, UnidentifiedImageError
 from django import forms
 from .models import OrdemServico
+from equipamentos.models import Equipamento
 from platform_core.forms import TenantModelForm
 
 
@@ -19,6 +20,14 @@ class OrdemForm(TenantModelForm):
 
     def __init__(self, *args, operacional=False, **kwargs):
         super().__init__(*args, **kwargs)
+        cliente_id = self.data.get('cliente') or getattr(self.instance, 'cliente_id', None)
+        unidade_id = self.data.get('unidade') or getattr(self.instance, 'unidade_id', None)
+        equipamentos = Equipamento.objects.none()
+        if cliente_id:
+            equipamentos = Equipamento.objects.filter(cliente_id=cliente_id)
+            if unidade_id:
+                equipamentos = equipamentos.filter(unidade_id=unidade_id)
+        self.fields['equipamento'].queryset = equipamentos.select_related('unidade').order_by('nome', 'pk')
         # Campos aditivos de resultado técnico, independentes do cadastro físico.
         if operacional:
             for name in ['cliente', 'unidade', 'equipamento', 'contrato', 'tecnico', 'auxiliares', 'modelo_checklist', 'tipo_atendimento', 'prioridade', 'agendada_para', 'agendada_ate', 'prazo', 'defeito', 'valor_cobranca', 'vencimento_cobranca']:

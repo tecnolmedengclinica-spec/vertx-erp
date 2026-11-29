@@ -39,6 +39,7 @@
       <tr>
         <th>Nome</th>
         <th>Cliente</th>
+        <th>UBS / Unidade</th>
         <th>Categoria</th>
         <th>Código interno</th>
         <th>Situação</th>
@@ -49,6 +50,7 @@
       <tr onclick="window.location='{% url 'equipamentos:equipamento_detail' equipamento.pk %}'" style="cursor:pointer">
         <td>{{ equipamento.nome }}</td>
         <td>{{ equipamento.cliente.nome_razao_social }}</td>
+        <td>{{ equipamento.unidade.nome|default:"-" }}</td>
         <td>{{ equipamento.categoria.nome }}</td>
         <td>{{ equipamento.codigo_interno|default:"-" }}</td>
         <td>
@@ -59,7 +61,7 @@
         </td>
       </tr>
       {% empty %}
-      <tr><td colspan="5" class="text-center text-muted py-4">Nenhum equipamento cadastrado ainda.</td></tr>
+      <tr><td colspan="6" class="text-center text-muted py-4">Nenhum equipamento cadastrado ainda.</td></tr>
       {% endfor %}
     </tbody>
   </table>

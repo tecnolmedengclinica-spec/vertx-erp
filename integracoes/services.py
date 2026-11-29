@@ -18,7 +18,7 @@ from platform_core.models import Organization
 from platform_core.modules import require_capability,module_enabled
 from platform_core.validators import validate_cnpj
 from gestao import models as g,services as gs
-from clientes.models import Cliente
+from clientes.models import Cliente,Unidade
 from equipamentos.models import Equipamento,CategoriaEquipamento
 from operacao import models as m
 from .catalog import CATALOG,suggest
@@ -202,6 +202,7 @@ def candidate(actor,kind,data,old=None):
     if kind=='equipamentos':
         obj.cliente=one(by_document(Cliente,'cpf_cnpj',data['cliente']),'Cliente')
         if old and old.cliente_id!=obj.cliente_id:raise ValidationError('Transferência de equipamento entre clientes exige o fluxo administrativo existente.')
+        obj.unidade=one(Unidade.objects.filter(cliente=obj.cliente,nome__iexact=data['unidade']),'UBS / Unidade')
         obj.categoria=one(CategoriaEquipamento.objects.filter(nome__iexact=data['categoria']),'Categoria')
     obj.full_clean()
     if kind=='produtos':

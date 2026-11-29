@@ -92,5 +92,29 @@
 <script src="{% static 'js/pdv-outbox.js' %}" defer></script>
 <script src="{% static 'js/vertyx.js' %}?v=pdv-admin-4" defer></script>
 <script src="{% static 'js/checklist-builder.js' %}" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const cliente = document.getElementById('id_cliente');
+  const unidade = document.getElementById('id_unidade');
+  const equipamento = document.getElementById('id_equipamento');
+  if (!cliente || !unidade || !equipamento) return;
+  function carregarEquipamentosDaUnidade() {
+    equipamento.innerHTML = '<option value="">---------</option>';
+    if (!cliente.value || !unidade.value) return;
+    fetch('/equipamentos/ajax/equipamentos/?cliente=' + encodeURIComponent(cliente.value) + '&unidade=' + encodeURIComponent(unidade.value), {credentials: 'same-origin'})
+      .then(function (response) { return response.json(); })
+      .then(function (data) {
+        data.equipamentos.forEach(function (item) {
+          const option = document.createElement('option');
+          option.value = item.id;
+          option.textContent = item.nome + (item.codigo ? ' · ' + item.codigo : '');
+          equipamento.appendChild(option);
+        });
+      });
+  }
+  unidade.addEventListener('change', carregarEquipamentosDaUnidade);
+  cliente.addEventListener('change', function () { equipamento.innerHTML = '<option value="">---------</option>'; });
+});
+</script>
 </body>
 </html>

@@ -136,6 +136,17 @@ def unidades_por_cliente(request):
     )
 
 
+@login_required
+def equipamentos_por_unidade(request):
+    """Retorna somente equipamentos do cliente e da UBS selecionados."""
+    cliente_id = request.GET.get('cliente')
+    unidade_id = request.GET.get('unidade')
+    qs = Equipamento.objects.none()
+    if cliente_id and cliente_id.isdigit() and unidade_id and unidade_id.isdigit():
+        qs = Equipamento.objects.filter(cliente_id=cliente_id, unidade_id=unidade_id).order_by('nome', 'pk')
+    return JsonResponse({"equipamentos": [{"id": e.pk, "nome": e.nome, "codigo": e.codigo_interno} for e in qs]})
+
+
 class CategoriaCreateView(LoginRequiredMixin, PerfilRequeridoMixin, generic.CreateView):
     perfis_permitidos = ('ADMIN', 'GESTOR')
     model = CategoriaEquipamento

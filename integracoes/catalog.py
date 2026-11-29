@@ -31,9 +31,9 @@ CATALOG = {
   field('lote','Lote',True,('numero lote',)),field('validade','Validade',kind='date'),field('fabricacao','Fabricação',kind='date'),
   field('fornecedor','CPF / CNPJ do fornecedor',aliases=('documento fornecedor',)),field('localizacao','Localização'),field('documento_entrada','Documento de entrada')]),
  'equipamentos':dict(title='Equipamentos',icon='heart-pulse',description='Importe depois de Clientes. A categoria deve existir nesta organização.',fields=[
-  field('codigo_interno','Código / Patrimônio',True,('codigo','patrimonio','codigo externo')),field('nome','Nome do equipamento',True,('descricao','nome','equipamento')),
-  field('cliente','CPF / CNPJ do cliente',True,('cliente documento',)),field('categoria','Categoria',True),
-  field('numero_serie','Número de série',aliases=('serie',)),field('fabricante','Fabricante'),field('marca','Marca'),field('modelo','Modelo'),field('localizacao','Localização'),field('observacoes','Observações')]),
+  field('codigo_interno','Código / Patrimônio',True,('codigo','patrimonio','codigo externo','patrimonio hospitalar','tag')),field('nome','Nome do equipamento',True,('descricao','nome','equipamento','aparelho')),
+  field('cliente','CPF / CNPJ do cliente',True,('cliente documento','documento cliente','cnpj cliente')),field('unidade','UBS / Unidade',True,('ubs','unidade','unidade de saúde','nome da ubs','local de atendimento')),field('categoria','Categoria',True,aliases=('categoria','tipo equipamento')),
+  field('numero_serie','Número de série',aliases=('serie','numero serie','num serie','sn')),field('fabricante','Fabricante',aliases=('fabricante','marca')),field('marca','Marca',aliases=('marca',)),field('modelo','Modelo',aliases=('modelo',)),field('localizacao','Localização',aliases=('localizacao','setor','sala','leito')),field('observacoes','Observações',aliases=('observacoes','obs'))]),
  'funcionarios':dict(title='Funcionários',icon='person-badge',description='Fichas ligadas a contas já existentes. Não cria contas, perfis, jornadas ou permissões.',fields=[
   field('usuario','Usuário já cadastrado',True,('usuario','login')),field('matricula','Matrícula',True,('codigo','codigo externo')),field('nome','Nome',True,('nome funcionario',)),
   field('telefone','Telefone'),field('email','E-mail',aliases=('email',)),field('cargo','Cargo'),field('vinculo','Vínculo')]),

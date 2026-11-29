@@ -126,7 +126,8 @@ class Equipamento(OrganizationOwned):
         ordering = ["nome"]
 
     def __str__(self):
-        return f"{self.nome} ({self.cliente.nome_razao_social})"
+        unidade = f" — UBS: {self.unidade.nome}" if self.unidade_id and self.unidade else ""
+        return f"{self.nome}{unidade} ({self.cliente.nome_razao_social})"
 
     def clean(self):
         super().clean()

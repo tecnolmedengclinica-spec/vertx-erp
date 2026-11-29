@@ -18,4 +18,5 @@ urlpatterns = [
         name="equipamento_qr",
     ),
     path("ajax/unidades/", views.unidades_por_cliente, name="unidades_por_cliente"),
+    path("ajax/equipamentos/", views.equipamentos_por_unidade, name="equipamentos_por_unidade"),
 ]

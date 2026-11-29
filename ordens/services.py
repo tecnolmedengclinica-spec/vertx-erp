@@ -79,7 +79,7 @@ def snapshot(ordem, final=None):
         'organization': {'id': str(ordem.organization.public_id), 'nome': ordem.organization.display_name, 'razao_social': ordem.organization.razao_social, 'cnpj': ordem.organization.cnpj_formatado, 'email': ordem.organization.email, 'telefone': ordem.organization.telefone, 'details': ordem.organization.document_details, 'logo_key': ordem.organization.logo_key},
         'numero': ordem.numero, 'codigo': str(ordem.codigo), 'ciclo': ordem.ciclo, 'pdf_modelo': 2,
         'status': 'Finalizada' if final else ordem.get_status_display(),
-        'setor': equipamento.setor or (unidade.setor if unidade else ''),
+        'setor': equipamento.setor if equipamento else (unidade.setor if unidade else ''),
         'responsavel': unidade.responsavel_local if unidade and unidade.responsavel_local else cliente.responsavel,
         'condicao_final': ordem.get_condicao_final_display() if ordem.condicao_final else 'Não registrada no atendimento',
         'pendencias': '\n'.join(filter(None,[ordem.pendencias_tecnicas]+[f"{r['item']}: {r.get('observacao', '')}" for r in ordem.checklist if not r.get('concluido')])),
@@ -89,9 +89,9 @@ def snapshot(ordem, final=None):
         'cliente_telefone': cliente.telefone, 'cliente_email': cliente.email,
         'unidade_id': unidade.pk if unidade else None, 'unidade': str(unidade) if unidade else 'Sem unidade',
         'local': endereco(unidade) if unidade else endereco(cliente),
-        'equipamento_id': equipamento.pk, 'equipamento': equipamento.nome,
-        'patrimonio': equipamento.patrimonio or equipamento.codigo_interno, 'serie': equipamento.numero_serie,
-        'fabricante': equipamento.fabricante, 'modelo': equipamento.modelo,
+        'equipamento_id': equipamento.pk if equipamento else None, 'equipamento': equipamento.nome if equipamento else 'Não informado',
+        'patrimonio': (equipamento.patrimonio or equipamento.codigo_interno) if equipamento else '', 'serie': equipamento.numero_serie if equipamento else '',
+        'fabricante': equipamento.fabricante if equipamento else '', 'modelo': equipamento.modelo if equipamento else '',
         'tecnico_id': tecnico.pk if tecnico else None, 'tecnico': tecnico.nome if tecnico else 'Não atribuído', 'registro_profissional': tecnico.registro_profissional if tecnico else '',
         'tipo': ordem.get_tipo_atendimento_display(), 'defeito': ordem.defeito,
         'diagnostico': ordem.diagnostico, 'servico_executado': ordem.servico_executado,
@@ -150,6 +150,8 @@ def aplicar_modelo_checklist(ordem):
         return
     model = ordem.modelo_checklist
     equipment = ordem.equipamento
+    if not equipment:
+        raise ValidationError('Selecione um equipamento para aplicar este checklist.')
     if not model.ativo or any(expected and str(actual).casefold() != str(expected).casefold() for expected, actual in [(model.categoria_id, equipment.categoria_id), (model.tipo_equipamento, equipment.tipo), (model.fabricante, equipment.fabricante), (model.modelo, equipment.modelo), (model.tipo_servico, ordem.tipo_atendimento)]):
         raise ValidationError('Modelo de checklist não se aplica ao equipamento/serviço.')
     # Execução tem sua própria cópia; editar o modelo jamais reescreve respostas.
@@ -314,6 +316,8 @@ def finalizar(user, pk, conferencia_id, data):
             plan.save()
     if ordem.tipo_atendimento in ['PREVENTIVA', 'CALIBRACAO']:
         equipment = ordem.equipamento
+        if not equipment:
+            return assinatura
         date = timezone.localdate(ordem.conclusao)
         field = 'data_ultima_preventiva' if ordem.tipo_atendimento == 'PREVENTIVA' else 'data_ultima_calibracao'
         if not getattr(equipment, field) or date > getattr(equipment, field):

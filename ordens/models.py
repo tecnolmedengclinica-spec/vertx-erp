@@ -42,7 +42,7 @@ class OrdemServico(OrganizationOwned):
     codigo = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
     cliente = models.ForeignKey('clientes.Cliente', on_delete=models.PROTECT)
     unidade = models.ForeignKey('clientes.Unidade', on_delete=models.PROTECT, null=True, blank=True)
-    equipamento = models.ForeignKey('equipamentos.Equipamento', on_delete=models.PROTECT, related_name='ordens')
+    equipamento = models.ForeignKey('equipamentos.Equipamento', on_delete=models.PROTECT, related_name='ordens', null=True, blank=True)
     tecnico = models.ForeignKey('contas.Tecnico', on_delete=models.PROTECT, related_name='ordens', null=True, blank=True)
     auxiliares = models.ManyToManyField('contas.Tecnico', through='TecnicoAuxiliar', blank=True, related_name='ordens_auxiliares')
     modelo_checklist = models.ForeignKey('operacao.ModeloChecklist', on_delete=models.PROTECT, null=True, blank=True)
@@ -111,7 +111,7 @@ class OrdemServico(OrganizationOwned):
             original = type(self).objects.get(pk=self.pk)
             if original.checklist and original.modelo_checklist_id != self.modelo_checklist_id:
                 raise ValidationError({'modelo_checklist': 'O modelo copiado para a OS deve ser preservado; alterações pertencem a novas OS.'})
-        if self.contrato_id and (self.contrato.cliente_id != self.cliente_id or not self.contrato.equipamentos.filter(pk=self.equipamento_id).exists()):
+        if self.contrato_id and (self.contrato.cliente_id != self.cliente_id or (self.equipamento_id and not self.contrato.equipamentos.filter(pk=self.equipamento_id).exists())):
             raise ValidationError({'contrato': 'Equipamento deve estar coberto pelo contrato deste cliente.'})
         if self.pk and self.lancamentos.filter(tipo='RECEBER').exists():
             old = type(self).objects.get(pk=self.pk)

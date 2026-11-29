@@ -20,6 +20,8 @@ class OrdemForm(TenantModelForm):
 
     def __init__(self, *args, operacional=False, **kwargs):
         super().__init__(*args, **kwargs)
+        self.fields['equipamento'].required = False
+        self.fields['equipamento'].label = 'Equipamento (opcional)'
         cliente_id = self.data.get('cliente') or getattr(self.instance, 'cliente_id', None)
         unidade_id = self.data.get('unidade') or getattr(self.instance, 'unidade_id', None)
         equipamentos = Equipamento.objects.none()

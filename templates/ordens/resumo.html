@@ -1,7 +1,7 @@
 {% load ordens_format %}<section class="card card-body mb-3"><h2 class="h4">{{ dados.numero }} · versão {{ dados.ciclo }}</h2><dl class="os-summary">
 <dt>Cliente</dt><dd>{{ dados.cliente }} · {{ dados.documento }}<br>{{ dados.cliente_endereco }}<br>{{ dados.cliente_telefone }} {{ dados.cliente_email }}</dd>
 <dt>Unidade / local</dt><dd>{{ dados.unidade }}<br>{{ dados.local }}</dd>
-<dt>Equipamento</dt><dd>{{ dados.equipamento }} · {{ dados.fabricante }} {{ dados.modelo }}</dd>
+<dt>Equipamento</dt><dd>{{ dados.equipamento }}{% if dados.fabricante or dados.modelo %} · {{ dados.fabricante }} {{ dados.modelo }}{% endif %}</dd>
 <dt>Patrimônio / série</dt><dd>{{ dados.patrimonio|default:'-' }} / {{ dados.serie|default:'-' }}</dd>
 <dt>Tipo de atendimento</dt><dd>{{ dados.tipo }}</dd>
 <dt>Defeito / reclamação</dt><dd>{{ dados.defeito|linebreaksbr }}</dd>
